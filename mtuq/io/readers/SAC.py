@@ -80,7 +80,7 @@ def read(filenames, station_id_list=None, event_id=None, tags=[]):
     for stream in streams:
         assert preliminary_origin==_get_origin(stream, event_id)
         stream.origin = preliminary_origin
-    tags += ['origin_type:preliminary']
+    tags = list(tags) + ['origin_type:preliminary']
 
     # collect station metadata
     for stream in streams:
@@ -106,7 +106,7 @@ def _get_origin(stream, event_id):
         warn("Could not determine event location from sac headers. "
               "Setting location to nan...")
         latitude = np.nan
-        longitudue = np.nan
+        longitude = np.nan
 
     try:
         depth_in_m = sac_headers.evdp*1000.

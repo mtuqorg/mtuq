@@ -52,7 +52,7 @@ def apply_cov(C, r):
     # TODO - more robust for different array types, more efficient
     #
 
-    if type(C) not in [np.array, float]:
+    if not isinstance(C, (np.ndarray, np.number, float, int)):
         raise Exception
 
     ndim = getattr(C, 'ndim', 0)
