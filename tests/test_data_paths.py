@@ -17,11 +17,11 @@ import obspy
 import mtuq
 import mtuq.io.clients.syngine
 import mtuq.util.syngine
-from os.path import abspath, join
+from os.path import join
 from unittest import mock
 
 from mtuq import Origin, Station
-from mtuq.util import basepath, datapath
+from mtuq.util import basepath, fullpath
 
 
 def _environment_without_data_path():
@@ -30,30 +30,47 @@ def _environment_without_data_path():
     return environment
 
 
-def test_datapath_default():
-    with mock.patch.dict(os.environ, _environment_without_data_path(),
-                         clear=True):
-        assert datapath('greens_tensor', 'syngine', 'cache') ==\
-            abspath(join(basepath(), 'data', 'greens_tensor', 'syngine',
-                         'cache'))
+def test_fullpath_without_environment_variable():
+    with tempfile.TemporaryDirectory() as base:
+        os.makedirs(join(base, 'data', 'examples', 'EVT'))
+
+        with mock.patch.dict(os.environ, _environment_without_data_path(),
+                             clear=True),\
+             mock.patch('mtuq.util.basepath', return_value=base):
+
+            for args in [
+                ('data/examples/EVT/*.[zrt]',),
+                ('data', 'examples', 'EVT'),
+                ('data/greens_tensor/syngine/cache/',),
+                ('data',),
+                ('mtuq/graphics/_gmt/cpt', 'polar.cpt'),
+                (),
+                ]:
+                assert fullpath(*args) == join(base, *args)
 
 
-def test_datapath_follows_environment_variable():
+def test_fullpath_follows_environment_variable():
     with tempfile.TemporaryDirectory() as root:
         os.makedirs(join(root, 'examples', 'EVT'))
         os.makedirs(join(root, 'tests', 'greens', 'scak'))
 
         with mock.patch.dict(os.environ, {'MTUQ_DATA_PATH': root}):
-            assert datapath('examples/EVT/*.[zrt]') ==\
+            assert fullpath('data/examples/EVT/*.[zrt]') ==\
                 join(root, 'examples', 'EVT', '*.[zrt]')
 
-            assert datapath('tests', 'greens', 'scak') ==\
+            assert fullpath('data', 'tests', 'greens', 'scak') ==\
                 join(root, 'tests', 'greens', 'scak')
 
-            assert datapath('greens_tensor/syngine/cache') ==\
-                join(root, 'greens_tensor', 'syngine', 'cache')
+            assert fullpath('data/greens_tensor/syngine/cache/') ==\
+                join(root, 'greens_tensor', 'syngine', 'cache', '')
 
-            assert datapath() == root
+            assert fullpath('data') == root
+
+            # paths outside the data directory are unaffected
+            assert fullpath('mtuq/graphics/_gmt/cpt', 'polar.cpt') ==\
+                join(basepath(), 'mtuq/graphics/_gmt/cpt', 'polar.cpt')
+
+            assert fullpath() == basepath()
 
 
 def test_missing_data_error():
@@ -62,7 +79,7 @@ def test_missing_data_error():
         # with MTUQ_DATA_PATH set
         with mock.patch.dict(os.environ, {'MTUQ_DATA_PATH': root}):
             try:
-                datapath('examples/EVT/*.[zrt]')
+                fullpath('data/examples/EVT/*.[zrt]')
             except FileNotFoundError as error:
                 message = str(error)
             else:
@@ -77,7 +94,7 @@ def test_missing_data_error():
                              clear=True),\
              mock.patch('mtuq.util.basepath', return_value=root):
             try:
-                datapath('tests/benchmark_cap/greens/scak')
+                fullpath('data/tests/benchmark_cap/greens/scak')
             except FileNotFoundError as error:
                 message = str(error)
             else:
@@ -95,7 +112,8 @@ def test_syngine_cache_default_follows_environment_variable():
         os.makedirs(cache_path)
 
         with mock.patch.dict(os.environ, {'MTUQ_DATA_PATH': root}):
-            assert mtuq.util.syngine._check(None) == cache_path
+            assert os.path.normpath(mtuq.util.syngine._check(None)) ==\
+                cache_path
 
 
 class _StopDownload(Exception):

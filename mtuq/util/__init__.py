@@ -165,12 +165,6 @@ def basepath():
     return abspath(join(mtuq.__path__[0], '..'))
 
 
-def fullpath(*args):
-    """ Prepends MTUQ base diretory to given path
-    """
-    return join(basepath(), *args)
-
-
 # commands, run from the MTUQ source directory, that create the data under
 # each top-level data directory
 _DATA_COMMANDS = {
@@ -179,40 +173,52 @@ _DATA_COMMANDS = {
     }
 
 
-def datapath(*parts):
-    """ Prepends MTUQ data directory to given path
+def fullpath(*args):
+    """ Prepends MTUQ base directory to given path
 
-    The data directory is given by the environment variable ``MTUQ_DATA_PATH``,
-    if set, or otherwise is the ``data`` directory beside the ``mtuq`` package.
+    Paths under ``data/`` are resolved under the directory given by the
+    environment variable ``MTUQ_DATA_PATH``, if set, instead of the ``data``
+    directory beside the ``mtuq`` package.
 
     Raises ``FileNotFoundError`` if the given path refers to example or test
     data that have not been created yet
     """
-    root = os.environ.get('MTUQ_DATA_PATH') or join(basepath(), 'data')
-    path = abspath(join(root, *parts))
+    path = join(basepath(), *args)
 
-    relative = os.path.relpath(path, abspath(root))
-    top = relative.split(os.sep)[0]
-    if top in _DATA_COMMANDS:
+    data = join(basepath(), 'data')
+    if path != data and not path.startswith(data + os.sep):
+        return path
+
+    # the part of the path below the data directory
+    rest = path[len(data):]
+
+    root = os.environ.get('MTUQ_DATA_PATH')
+    if root:
+        path = root.rstrip(os.sep) + rest
+
+    parts = rest.strip(os.sep).split(os.sep)
+    if parts[0] in _DATA_COMMANDS:
         # for wildcard patterns, check the directory containing the pattern
-        if any(char in relative for char in '*?['):
-            checked = os.path.dirname(path)
-        else:
-            checked = path
+        fixed = []
+        for part in parts:
+            if any(char in part for char in '*?['):
+                break
+            fixed.append(part)
+        checked = join(root or data, *fixed)
 
         if not os.path.exists(checked):
-            if os.environ.get('MTUQ_DATA_PATH'):
+            if root:
                 setting = 'MTUQ_DATA_PATH is set to %s' % root
             else:
                 setting = ('MTUQ_DATA_PATH is not set, so the default data '
-                           'directory %s was used' % abspath(root))
+                           'directory %s was used' % data)
 
             raise FileNotFoundError(
                 'Data not found: %s\n'
                 '%s\n'
                 'To create the data, run from the MTUQ source directory:\n'
                 '    %s'
-                % (checked, setting, _DATA_COMMANDS[top]))
+                % (checked, setting, _DATA_COMMANDS[parts[0]]))
 
     return path
 

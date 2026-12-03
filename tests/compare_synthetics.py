@@ -10,7 +10,7 @@ from obspy import UTCDateTime
 from mtuq.process_data import ProcessData
 from mtuq.event import Origin, MomentTensor
 from mtuq.station import Station
-from mtuq.util import datapath
+from mtuq.util import fullpath
 
 
 if __name__=='__main__':
@@ -389,7 +389,7 @@ if __name__=='__main__':
     # download Green's function databases
     #
 
-    path_greens_fk = datapath('tests/benchmark_cap/greens/scak')
+    path_greens_fk = fullpath('data/tests/benchmark_cap/greens/scak')
     # once AK135 FK database become available we'll uncomment these lines
     #if not exists(path_greens_fk):
     #    wget()

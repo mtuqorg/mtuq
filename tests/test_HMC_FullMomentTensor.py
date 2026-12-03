@@ -10,7 +10,7 @@ from mtuq.event import Origin
 from mtuq.graphics import plot_data_greens2, plot_beachball
 from mtuq.misfit import Misfit
 from mtuq.process_data import ProcessData
-from mtuq.util import datapath
+from mtuq.util import fullpath
 from mtuq.util.cap import parse_station_codes, Trapezoid
 
 
@@ -34,9 +34,9 @@ if __name__=='__main__':
     # from a regional seismic array
     #
 
-    path_data   = datapath('examples/SPECFEM3D_SGT/data/*.[zrt]')
-    path_greens = datapath('examples/SPECFEM3D_SGT/greens/socal3D')
-    path_weights= datapath('examples/SPECFEM3D_SGT/weights.dat')
+    path_data   = fullpath('data/examples/SPECFEM3D_SGT/data/*.[zrt]')
+    path_greens = fullpath('data/examples/SPECFEM3D_SGT/greens/socal3D')
+    path_weights= fullpath('data/examples/SPECFEM3D_SGT/weights.dat')
     event_id    = 'evt11071294'
     model       = 'socal3D'
     taup_model  = 'ak135'

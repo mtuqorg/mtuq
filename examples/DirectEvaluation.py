@@ -8,7 +8,7 @@ from mtuq.event import MomentTensor, Origin
 from mtuq.graphics import plot_data_greens2, plot_beachball
 from mtuq.misfit import Misfit
 from mtuq.process_data import ProcessData
-from mtuq.util import datapath, merge_dicts, save_json
+from mtuq.util import fullpath, merge_dicts, save_json
 from mtuq.util.cap import parse_station_codes, Trapezoid
 from mtuq.util.math import from_mij, to_mij, to_rho
 
@@ -22,8 +22,8 @@ if __name__=='__main__':
     #
 
 
-    path_data=    datapath('examples/20090407201255351/*.[zrt]')
-    path_weights= datapath('examples/20090407201255351/weights.dat')
+    path_data=    fullpath('data/examples/20090407201255351/*.[zrt]')
+    path_weights= fullpath('data/examples/20090407201255351/weights.dat')
     event_id=     '20090407201255351'
     model=        'ak135'
 
