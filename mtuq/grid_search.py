@@ -291,7 +291,8 @@ def _is_mpi_env():
 
     try:
         import mpi4py.MPI
-    except ImportError:
+    except (ImportError, RuntimeError):
+        # RuntimeError: mpi4py is installed but no MPI library can be loaded
         return False
 
     if mpi4py.MPI.COMM_WORLD.Get_size()>1:
@@ -369,11 +370,13 @@ def open_ds(filename, format=None):
     """
     if not format:
         # try to determine file format, if not given
-        if h5py.is_hdf5(filename):
+        # (NetCDF4 files are also HDF5 files, so we look for the PyTables
+        # marker that pandas writes to distinguish the two)
+        if h5py.is_hdf5(filename) and _is_pytables(filename):
             format = 'HDF'
         else:
             try:
-                netCDF.Dataset(filename, "r")
+                netCDF4.Dataset(filename, "r")
                 format = 'NETCDF4'
             except:
                 raise Exception('File format not recognized: %s' % filename)
@@ -386,6 +389,13 @@ def open_ds(filename, format=None):
 
     else:
         raise Exception('File format not supported: %s' % filename)
+
+
+def _is_pytables(filename):
+    """ Checks whether HDF5 file was written by PyTables (as used by pandas)
+    """
+    with h5py.File(filename, 'r') as file:
+        return 'PYTABLES_FORMAT_VERSION' in file.attrs
 
 
 def open_da(filename):

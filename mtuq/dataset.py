@@ -295,8 +295,8 @@ class Dataset(list):
         """
         if format.lower() == 'pickle':
 
-            with open(filename, "wb") as file:
-               pickle.dump(self, path)
+            with open(path, "wb") as file:
+               pickle.dump(self, file)
 
         elif format.lower() == 'sac':
 

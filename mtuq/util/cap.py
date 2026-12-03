@@ -168,8 +168,9 @@ def remove_unused_stations(dataset, filename):
             unused+=[id]
             continue
 
-        if weights[id][1]==weights[id][2]==\
-           weights[id][3]==weights[id][4]==weights[id][5]==0.:
+        if weights[id]['body_wave_Z']==weights[id]['body_wave_R']==\
+           weights[id]['surface_wave_Z']==weights[id]['surface_wave_R']==\
+           weights[id]['surface_wave_T']==0.:
             unused+=[id]
         else:
             used+=[id]
@@ -180,8 +181,10 @@ def remove_unused_stations(dataset, filename):
             "the station codes in column 1 of the CAPUAF weight file and that "
             "columns 3-7 contain at least one nonzero weight.")
 
-    for id in unused:
-        dataset.remove(id)
+    # remove by position, since list.remove would compare stream contents
+    for _i in reversed(range(len(dataset))):
+        if dataset[_i].id in unused:
+            dataset.pop(_i)
 
 
 #

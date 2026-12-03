@@ -52,7 +52,7 @@ def plot_misfit_latlon(filename, ds, origins, **kwargs):
     _plot_latlon(filename, da, origins, **kwargs)
 
 
-def plot_likelihood_latlon(filename, ds, origins, **kwargs):
+def plot_likelihood_latlon(filename, ds, origins, var=None, **kwargs):
     """ Plots likelihood versus hypocenter location
 
     .. rubric :: Required input arguments
@@ -78,7 +78,7 @@ def plot_likelihood_latlon(filename, ds, origins, **kwargs):
     ds = ds.copy()
 
     if issubclass(type(ds), DataArray):
-        da = _likelihood_regular(ds)
+        da = _likelihoods_regular(ds, var)
 
     elif issubclass(type(ds), DataFrame):
         warn('plot_likelihood_latlon() not implemented for irregularly-spaced grids.\n'

@@ -1,5 +1,6 @@
 
 import numpy as np
+import pickle
 import warnings
 
 from copy import copy, deepcopy
@@ -470,7 +471,7 @@ class GreensTensorList(list):
        Tags can be used to support customized uses, such as storing metdata not
        included in ``mtuq.Station``
        """
-       if type(tag) not in [str, unicode]:
+       if type(tag)!=str:
            raise TypeError
 
        for tensor in self:
@@ -489,7 +490,7 @@ class GreensTensorList(list):
     def sort_by_distance(self, reverse=False):
         """ Sorts in-place by hypocentral distance
         """
-        self.sort_by_function(lambda stream: stream.distance,
+        self.sort_by_function(lambda stream: stream.distance_in_m,
             reverse=reverse)
 
 

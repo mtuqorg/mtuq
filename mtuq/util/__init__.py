@@ -99,7 +99,8 @@ def is_mpi_env():
 
     try:
         import mpi4py.MPI
-    except ImportError:
+    except (ImportError, RuntimeError):
+        # RuntimeError: mpi4py is installed but no MPI library can be loaded
         return False
 
     if mpi4py.MPI.COMM_WORLD.Get_size()>1:

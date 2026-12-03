@@ -62,11 +62,15 @@ download_greens_tensors = download_greens
 # register I/O functions
 #
 
-def _greens_tensor_clients():
-    clients = {}
-    for ep in _iter_group("greens_tensor_clients"):
-        clients[ep.name] = ep.load()
-    return clients
+def _load_entry_point(group, name):
+    """ Loads only the named entry point, so that a client or reader whose
+    dependencies are not installed does not prevent the others from being used
+    """
+    available = {ep.name: ep for ep in _iter_group(group)}
+    if name not in available:
+        raise ValueError("Unknown format: '%s'. Available formats: %s"
+            % (name, ', '.join(sorted(available))))
+    return available[name].load()
 
 
 def open_db(path_or_url='', format='', **kwargs):
@@ -85,14 +89,8 @@ def open_db(path_or_url='', format='', **kwargs):
         
     """
     format = format.upper()
-    return _greens_tensor_clients()[format](path_or_url=path_or_url, **kwargs)
-
-
-def _readers():
-    readers = {}
-    for ep in _iter_group("readers"):
-        readers[ep.name] = ep.load()
-    return readers
+    client = _load_entry_point("greens_tensor_clients", format)
+    return client(path_or_url=path_or_url, **kwargs)
 
 
 def read(path='', format='', **kwargs):
@@ -103,7 +101,8 @@ def read(path='', format='', **kwargs):
     which each element is an ObsPy stream corresponding to a single station
     """
     format = format.upper()
-    return _readers()[format](path, **kwargs)
+    reader = _load_entry_point("readers", format)
+    return reader(path, **kwargs)
 
 
 #

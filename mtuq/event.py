@@ -137,8 +137,9 @@ class MomentTensor(object):
             ObsPy `basis convention <https://docs.obspy.org/packages/autogen/obspy.imaging.mopad_wrapper.beach.html#supported-basis-systems>`_
 
         """
-        return _change_convention_mt(
-           self._array, 'USE', convention.upper())
+        raise NotImplementedError(
+            "Conversion between basis conventions is not available. "
+            "MomentTensor uses the up-south-east ('USE') convention only.")
 
 
     def moment(self):
@@ -225,8 +226,9 @@ class Force(object):
 
 
         """
-        return _change_convention_force(
-           self._array, 'USE', convention.upper())
+        raise NotImplementedError(
+            "Conversion between basis conventions is not available. "
+            "Force uses the up-south-east ('USE') convention only.")
 
 
 
@@ -238,7 +240,7 @@ class CompositeSource(object):
         size = 0
         for source in sources:
             assert type(source) in [MomentTensor, Force]
-            arrays += [source.as_array()]
+            arrays += [source.as_vector()]
             size += arrays[-1].size
 
         self.sources = sources
