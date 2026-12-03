@@ -10,6 +10,7 @@ from retry import retry
 import copy
 import csv
 import json
+import os
 import time
 import numpy as np
 import obspy
@@ -168,6 +169,52 @@ def fullpath(*args):
     """ Prepends MTUQ base diretory to given path
     """
     return join(basepath(), *args)
+
+
+# commands, run from the MTUQ source directory, that create the data under
+# each top-level data directory
+_DATA_COMMANDS = {
+    'examples': 'bash data/examples/unpack.bash',
+    'tests': 'bash data/tests/download.bash',
+    }
+
+
+def datapath(*parts):
+    """ Prepends MTUQ data directory to given path
+
+    The data directory is given by the environment variable ``MTUQ_DATA_PATH``,
+    if set, or otherwise is the ``data`` directory beside the ``mtuq`` package.
+
+    Raises ``FileNotFoundError`` if the given path refers to example or test
+    data that have not been created yet
+    """
+    root = os.environ.get('MTUQ_DATA_PATH') or join(basepath(), 'data')
+    path = abspath(join(root, *parts))
+
+    relative = os.path.relpath(path, abspath(root))
+    top = relative.split(os.sep)[0]
+    if top in _DATA_COMMANDS:
+        # for wildcard patterns, check the directory containing the pattern
+        if any(char in relative for char in '*?['):
+            checked = os.path.dirname(path)
+        else:
+            checked = path
+
+        if not os.path.exists(checked):
+            if os.environ.get('MTUQ_DATA_PATH'):
+                setting = 'MTUQ_DATA_PATH is set to %s' % root
+            else:
+                setting = ('MTUQ_DATA_PATH is not set, so the default data '
+                           'directory %s was used' % abspath(root))
+
+            raise FileNotFoundError(
+                'Data not found: %s\n'
+                '%s\n'
+                'To create the data, run from the MTUQ source directory:\n'
+                '    %s'
+                % (checked, setting, _DATA_COMMANDS[top]))
+
+    return path
 
 
 class JSONEncoder(json.JSONEncoder):

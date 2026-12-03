@@ -42,6 +42,8 @@ Unpack seismic waveforms used by examples:
     bash ./data/examples/unpack.bash
     bash ./data/tests/unpack.bash
 
+To keep these data outside the source tree, see ``MTUQ_DATA_PATH`` in the `installation instructions <https://mtuqorg.github.io/mtuq/install/index.html>`_.
+
 
 Finally, install PyGMT:
 

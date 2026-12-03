@@ -11,7 +11,7 @@ from mtuq.grid import DoubleCoupleGridRegular
 from mtuq.grid_search import grid_search
 from mtuq.misfit import Misfit
 from mtuq.process_data import ProcessData
-from mtuq.util import fullpath, merge_dicts, save_json
+from mtuq.util import datapath, merge_dicts, save_json
 from mtuq.util.cap import parse_station_codes, Trapezoid
 
 
@@ -344,13 +344,13 @@ Paths_BenchmarkCAP="""
     # the following directories correspond to the moment tensors in the list 
     # "sources" below
     paths = []
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/0')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/1')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/2')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/3')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/4')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/5')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/6')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/0')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/1')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/2')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/3')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/4')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/5')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/6')]
 
 """
 
@@ -364,8 +364,8 @@ PathsComments="""
 
 
 Paths_Syngine="""
-    path_data=    fullpath('data/examples/20090407201255351/*.[zrt]')
-    path_weights= fullpath('data/examples/20090407201255351/weights.dat')
+    path_data=    datapath('examples/20090407201255351/*.[zrt]')
+    path_weights= datapath('examples/20090407201255351/weights.dat')
     event_id=     '20090407201255351'
     model=        'ak135'
 
@@ -373,9 +373,14 @@ Paths_Syngine="""
 
 
 Paths_AxiSEM="""
-    path_greens= '/home/rmodrak/data/ak135f_scak-2s'
-    path_data=    fullpath('data/examples/20090407201255351/*.[zrt]')
-    path_weights= fullpath('data/examples/20090407201255351/weights.dat')
+    if not os.environ.get('MTUQ_AXISEM_DATABASE'):
+        raise Exception(
+            "Set the environment variable MTUQ_AXISEM_DATABASE to the path "
+            "of an AxiSEM (Instaseis) Green's function database for model "
+            "ak135f_scak-2s")
+    path_greens= os.environ['MTUQ_AXISEM_DATABASE']
+    path_data=    datapath('examples/20090407201255351/*.[zrt]')
+    path_weights= datapath('examples/20090407201255351/weights.dat')
     event_id=     '20090407201255351'
     model=        'ak135f_scak-2s'
 
@@ -383,18 +388,18 @@ Paths_AxiSEM="""
 
 
 Paths_FK="""
-    path_greens=  fullpath('data/tests/benchmark_cap/greens/scak')
-    path_data=    fullpath('data/examples/20090407201255351/*.[zrt]')
-    path_weights= fullpath('data/examples/20090407201255351/weights.dat')
+    path_greens=  datapath('tests/benchmark_cap/greens/scak')
+    path_data=    datapath('examples/20090407201255351/*.[zrt]')
+    path_weights= datapath('examples/20090407201255351/weights.dat')
     event_id=     '20090407201255351'
     model=        'scak'
 
 """
 
 Paths_SPECFEM3D_SGT="""
-    path_greens = fullpath('data/examples/SPECFEM3D_SGT/greens/socal3D')
-    path_data   = fullpath('data/examples/SPECFEM3D_SGT/data/*.[zrt]')
-    path_weights= fullpath('data/examples/SPECFEM3D_SGT/weights.dat')
+    path_greens = datapath('examples/SPECFEM3D_SGT/greens/socal3D')
+    path_data   = datapath('examples/SPECFEM3D_SGT/data/*.[zrt]')
+    path_weights= datapath('examples/SPECFEM3D_SGT/weights.dat')
     event_id    = 'evt11056825'
     model       = 'socal3D'
     taup_model  = 'ak135'
@@ -1776,7 +1781,7 @@ from mtuq.event import MomentTensor, Origin
 from mtuq.graphics import plot_data_greens2, plot_beachball
 from mtuq.misfit import Misfit
 from mtuq.process_data import ProcessData
-from mtuq.util import fullpath, merge_dicts, save_json
+from mtuq.util import datapath, merge_dicts, save_json
 from mtuq.util.cap import parse_station_codes, Trapezoid
 from mtuq.util.math import from_mij, to_mij, to_rho
 

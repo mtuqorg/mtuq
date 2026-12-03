@@ -35,6 +35,7 @@ jobs:
       run: |
          python tests/check_import.py
          python tests/test_polarity_amplitudes.py
+         python tests/test_data_paths.py
          bash tests/check_examples.bash
     - name: Advanced tests
       run: |

@@ -10,7 +10,7 @@ from obspy import UTCDateTime
 from mtuq.process_data import ProcessData
 from mtuq.event import Origin, MomentTensor
 from mtuq.station import Station
-from mtuq.util import fullpath
+from mtuq.util import datapath
 
 
 if __name__=='__main__':
@@ -389,18 +389,28 @@ if __name__=='__main__':
     # download Green's function databases
     #
 
-    path_greens_fk = fullpath('data/tests/benchmark_cap/greens/scak')
+    path_greens_fk = datapath('tests/benchmark_cap/greens/scak')
     # once AK135 FK database become available we'll uncomment these lines
     #if not exists(path_greens_fk):
     #    wget()
     #    unpack(path_greens_fk)
 
-    path_greens_axisem = '/store/wf/instaseis_databases/scak_ak135f-2s'
+    path_greens_axisem = getenv('MTUQ_AXISEM_DATABASE')
+    if include_axisem and not path_greens_axisem:
+        raise Exception(
+            "Set the environment variable MTUQ_AXISEM_DATABASE to the path "
+            "of an AxiSEM (Instaseis) Green's function database for model "
+            "scak_ak135f-2s")
     #if not exists(path_greens_axisem)
     #    wget()
     #    unpack(path_greens_fk)
 
-    path_greens_specfem3d = '/home/rmodrak/data/greens/SPECFEM3D_GLOBE/Silwal2016/1D_ak135f_no_mud'
+    path_greens_specfem3d = getenv('MTUQ_SPECFEM3D_GLOBE_DATABASE')
+    if include_specfem3d and not path_greens_specfem3d:
+        raise Exception(
+            "Set the environment variable MTUQ_SPECFEM3D_GLOBE_DATABASE to "
+            "the path of a directory of SPECFEM3D_GLOBE Green's functions in "
+            "SAC format for model 1D_ak135f_no_mud")
 
     #
     # specify data processing

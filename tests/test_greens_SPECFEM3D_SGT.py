@@ -9,7 +9,7 @@ from mtuq.grid import DoubleCoupleGridRegular
 from mtuq.grid_search import grid_search
 from mtuq.misfit import Misfit
 from mtuq.process_data import ProcessData
-from mtuq.util import fullpath, merge_dicts, save_json
+from mtuq.util import datapath, merge_dicts, save_json
 from mtuq.util.cap import parse_station_codes, Trapezoid
 
 
@@ -30,9 +30,9 @@ if __name__=='__main__':
     run_figures = (not args.no_figures)
 
 
-    path_greens = fullpath('data/examples/SPECFEM3D_SGT/greens/socal3D')
-    path_data   = fullpath('data/examples/SPECFEM3D_SGT/data/*.[zrt]')
-    path_weights= fullpath('data/examples/SPECFEM3D_SGT/weights.dat')
+    path_greens = datapath('examples/SPECFEM3D_SGT/greens/socal3D')
+    path_data   = datapath('examples/SPECFEM3D_SGT/data/*.[zrt]')
+    path_weights= datapath('examples/SPECFEM3D_SGT/weights.dat')
     event_id    = 'evt11071294'
     model       = 'socal3D'
     taup_model  = 'ak135'

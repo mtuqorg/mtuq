@@ -6,7 +6,7 @@ import numpy as np
 from os.path import abspath, exists, join
 from obspy.core import Stream, Trace
 from obspy.geodetics import gps2dist_azimuth
-from mtuq.util import fullpath, unzip, url2uuid, urlopen_with_retry
+from mtuq.util import datapath, unzip, url2uuid, urlopen_with_retry
 from mtuq.util.signal import get_distance_in_m, get_distance_in_deg
 from zipfile import BadZipFile
 
@@ -208,7 +208,7 @@ def _check(path):
        assert os.access(path, os.W_OK)
     except:
         try:
-            path = fullpath('data/greens_tensor/syngine/cache/')
+            path = datapath('greens_tensor/syngine/cache/')
             assert os.access(path, os.W_OK)
         except:
             path = abspath('./syngine/cache')

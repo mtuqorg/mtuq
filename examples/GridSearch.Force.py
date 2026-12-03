@@ -10,7 +10,7 @@ from mtuq.grid import ForceGridRegular
 from mtuq.grid_search import grid_search
 from mtuq.misfit import Misfit
 from mtuq.process_data import ProcessData
-from mtuq.util import fullpath, merge_dicts, save_json
+from mtuq.util import datapath, merge_dicts, save_json
 from mtuq.util.cap import parse_station_codes, Trapezoid
 from mtuq.misfit.waveform import calculate_norm_data 
 
@@ -21,8 +21,8 @@ if __name__=='__main__':
     # Carries out grid search over force orientation and magnitude
     #
 
-    path_data=    fullpath('data/examples/20210809074550/*[ZRT].sac')
-    path_weights= fullpath('data/examples/20210809074550/weights.dat')
+    path_data=    datapath('examples/20210809074550/*[ZRT].sac')
+    path_weights= datapath('examples/20210809074550/weights.dat')
     event_id=     '20210809074550'
     model=        'ak135'
 

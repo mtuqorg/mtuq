@@ -9,7 +9,7 @@ from mtuq.grid import DoubleCoupleGridRegular
 from mtuq.grid_search import grid_search
 from mtuq.misfit import Misfit
 from mtuq.process_data import ProcessData
-from mtuq.util import fullpath, merge_dicts, save_json
+from mtuq.util import datapath, merge_dicts, save_json
 from mtuq.util.cap import parse_station_codes, Trapezoid
 
 
@@ -87,18 +87,18 @@ if __name__=='__main__':
     # the following directories correspond to the moment tensors in the list 
     # "sources" below
     paths = []
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/0')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/1')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/2')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/3')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/4')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/5')]
-    paths += [fullpath('data/tests/benchmark_cap/20090407201255351/6')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/0')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/1')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/2')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/3')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/4')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/5')]
+    paths += [datapath('tests/benchmark_cap/20090407201255351/6')]
 
 
-    path_greens=  fullpath('data/tests/benchmark_cap/greens/scak')
-    path_data=    fullpath('data/examples/20090407201255351/*.[zrt]')
-    path_weights= fullpath('data/tests/benchmark_cap/20090407201255351/weights.dat')
+    path_greens=  datapath('tests/benchmark_cap/greens/scak')
+    path_data=    datapath('examples/20090407201255351/*.[zrt]')
+    path_weights= datapath('examples/20090407201255351/weights.dat')
     event_id=     '20090407201255351'
     model=        'scak'
 

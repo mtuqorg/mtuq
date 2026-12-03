@@ -9,7 +9,7 @@ from mtuq.grid_search import grid_search
 from mtuq.misfit import WaveformMisfit, PolarityPampSPampRatioMisfit,\
     polarities_pamp_spamp_ratio_from_dict
 from mtuq.process_data import ProcessData
-from mtuq.util import fullpath
+from mtuq.util import datapath
 from mtuq.util.cap import parse_station_codes, Trapezoid
 
 
@@ -29,8 +29,8 @@ if __name__=='__main__':
     #
 
 
-    path_data=    fullpath('data/examples/20090407201255351/*.[zrt]')
-    path_weights= fullpath('data/examples/20090407201255351/weights.dat')
+    path_data=    datapath('examples/20090407201255351/*.[zrt]')
+    path_weights= datapath('examples/20090407201255351/weights.dat')
     event_id=     '20090407201255351'
     model=        'ak135'
 

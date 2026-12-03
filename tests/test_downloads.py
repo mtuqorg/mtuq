@@ -3,15 +3,15 @@
 
 from obspy import UTCDateTime
 from mtuq.io.clients.fdsn import download_waveforms
-from mtuq.util import fullpath
+from mtuq.util import datapath
 
 
 if __name__=='__main__':
 
     origin_id = '20090407201255351'
 
-    path_waveforms = fullpath('data/waveforms/FDSN/', origin_id, 'waveforms')
-    path_stationxml= fullpath('data/waveforms/FDSN/', origin_id, 'stationxml')
+    path_waveforms = datapath('waveforms/FDSN/', origin_id, 'waveforms')
+    path_stationxml= datapath('waveforms/FDSN/', origin_id, 'stationxml')
 
 
     download_waveforms(
