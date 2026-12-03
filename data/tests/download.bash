@@ -23,6 +23,16 @@ function download() {
     }
 
 
+# where to download to: $MTUQ_DATA_PATH/tests, if set, or otherwise the
+# directory in which this script resides
+if [ -n "$MTUQ_DATA_PATH" ]; then
+    mkdir -p "$MTUQ_DATA_PATH/tests"
+    destination=$(cd "$MTUQ_DATA_PATH/tests" && pwd)
+else
+    destination=$(cd $(dirname ${BASH_SOURCE[0]}) && pwd)
+fi
+
+
 # directory in which download.bash resides
 cd $(dirname ${BASH_SOURCE[0]})
 wd=$(pwd)
@@ -33,6 +43,6 @@ for testcase in \
     benchmark_cps;
 do
     cd $wd
-    download $wd $testcase
+    download $destination $testcase
 done
 

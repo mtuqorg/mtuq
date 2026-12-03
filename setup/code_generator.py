@@ -373,7 +373,12 @@ Paths_Syngine="""
 
 
 Paths_AxiSEM="""
-    path_greens= '/home/rmodrak/data/ak135f_scak-2s'
+    if not os.environ.get('MTUQ_AXISEM_DATABASE'):
+        raise Exception(
+            "Set the environment variable MTUQ_AXISEM_DATABASE to the path "
+            "of an AxiSEM (Instaseis) Green's function database for model "
+            "ak135f_scak-2s")
+    path_greens= os.environ['MTUQ_AXISEM_DATABASE']
     path_data=    fullpath('data/examples/20090407201255351/*.[zrt]')
     path_weights= fullpath('data/examples/20090407201255351/weights.dat')
     event_id=     '20090407201255351'

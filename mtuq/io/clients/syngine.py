@@ -177,10 +177,16 @@ def download_greens(stations=[], origins=[], model='',
     Earth model for which Green's functions will be downloaded, from list of
     `available models <http://ds.iris.edu/ds/products/syngine/>`_
 
+
+    ``cache_path`` (str):
+    Directory in which downloaded Green's functions are kept for reuse
+    (by default, ``greens_tensor/syngine/cache`` under the MTUQ data
+    directory if writable, or otherwise ``./syngine/cache``)
+
     """
-    client = Client(model=model, **kwargs)
+    client = Client(model=model, cache_path=cache_path, **kwargs)
     return client.get_greens_tensors(
-        stations, origins, cache_path=cache_path, verbose=verbose)
+        stations, origins, verbose=verbose)
 
 
 

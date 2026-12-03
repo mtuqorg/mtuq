@@ -10,6 +10,7 @@ from retry import retry
 import copy
 import csv
 import json
+import os
 import time
 import numpy as np
 import obspy
@@ -164,10 +165,62 @@ def basepath():
     return abspath(join(mtuq.__path__[0], '..'))
 
 
+# commands, run from the MTUQ source directory, that create the data under
+# each top-level data directory
+_DATA_COMMANDS = {
+    'examples': 'bash data/examples/unpack.bash',
+    'tests': 'bash data/tests/download.bash',
+    }
+
+
 def fullpath(*args):
-    """ Prepends MTUQ base diretory to given path
+    """ Prepends MTUQ base directory to given path
+
+    Paths under ``data/`` are resolved under the directory given by the
+    environment variable ``MTUQ_DATA_PATH``, if set, instead of the ``data``
+    directory beside the ``mtuq`` package.
+
+    Raises ``FileNotFoundError`` if the given path refers to example or test
+    data that have not been created yet
     """
-    return join(basepath(), *args)
+    path = join(basepath(), *args)
+
+    data = join(basepath(), 'data')
+    if path != data and not path.startswith(data + os.sep):
+        return path
+
+    # the part of the path below the data directory
+    rest = path[len(data):]
+
+    root = os.environ.get('MTUQ_DATA_PATH')
+    if root:
+        path = root.rstrip(os.sep) + rest
+
+    parts = rest.strip(os.sep).split(os.sep)
+    if parts[0] in _DATA_COMMANDS:
+        # for wildcard patterns, check the directory containing the pattern
+        fixed = []
+        for part in parts:
+            if any(char in part for char in '*?['):
+                break
+            fixed.append(part)
+        checked = join(root or data, *fixed)
+
+        if not os.path.exists(checked):
+            if root:
+                setting = 'MTUQ_DATA_PATH is set to %s' % root
+            else:
+                setting = ('MTUQ_DATA_PATH is not set, so the default data '
+                           'directory %s was used' % data)
+
+            raise FileNotFoundError(
+                'Data not found: %s\n'
+                '%s\n'
+                'To create the data, run from the MTUQ source directory:\n'
+                '    %s'
+                % (checked, setting, _DATA_COMMANDS[parts[0]]))
+
+    return path
 
 
 class JSONEncoder(json.JSONEncoder):
